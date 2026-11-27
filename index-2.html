@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffd6e0">
+<title>Anushka ke liye 💌</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<style>
+:root{
+  --blush:#ffd6e0;
+  --blush-2:#ffe9ef;
+  --cream:#fff6ee;
+  --rose:#d6336c;
+  --rose-deep:#b3124f;
+  --ink:#6b1f3f;
+  --glass:rgba(255,255,255,.58);
+  --glass-border:rgba(255,255,255,.8);
+  --shadow:0 18px 50px rgba(179,18,79,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  color:var(--ink);
+  min-height:100vh;min-height:100dvh;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(255,170,200,.55),transparent 45%),
+    radial-gradient(circle at 90% 85%,rgba(255,200,170,.45),transparent 45%),
+    linear-gradient(160deg,var(--blush-2),var(--cream) 55%,var(--blush));
+  background-attachment:fixed;
+  overflow-x:hidden;
+}
+#heartsLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.heart{
+  position:absolute;bottom:-40px;opacity:0;
+  animation:floatUp linear forwards;
+  filter:drop-shadow(0 4px 6px rgba(214,51,108,.25));
+}
+@keyframes floatUp{
+  0%{transform:translate3d(0,0,0) scale(.7);opacity:0}
+  10%{opacity:.9}
+  90%{opacity:.8}
+  100%{transform:translate3d(var(--drift,0px),-115vh,0) scale(1.1) rotate(25deg);opacity:0}
+}
+.sparkle{
+  position:fixed;pointer-events:none;z-index:70;font-size:14px;
+  transform:translate(-50%,-50%);
+  animation:sparkleFade .8s ease-out forwards;
+}
+@keyframes sparkleFade{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  100%{opacity:0;transform:translate(-50%,-120%) scale(.3)}
+}
+.fall{
+  position:fixed;top:-40px;z-index:90;pointer-events:none;font-size:24px;
+  animation:fallDown 3s linear forwards;
+}
+@keyframes fallDown{to{transform:translateY(110vh) rotate(360deg);opacity:.9}}
+
+#musicBtn{
+  position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:60;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--glass-border);
+  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  font-size:20px;cursor:pointer;box-shadow:0 6px 18px rgba(179,18,79,.18);
+}
+#musicBtn:focus-visible,.btn:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+
+.stage{
+  position:relative;z-index:1;
+  min-height:100vh;min-height:100dvh;
+  display:flex;align-items:center;justify-content:center;
+  padding:64px 16px 40px;
+}
+.screen{display:none;width:100%;flex-direction:column;align-items:center}
+.screen.active{display:flex;animation:screenIn .55s ease both}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+
+.card{
+  width:100%;max-width:500px;text-align:center;
+  background:var(--glass);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  border-radius:30px;padding:30px 22px 26px;
+  box-shadow:var(--shadow);
+}
+.badge{
+  display:inline-block;font-size:.82rem;font-weight:500;
+  padding:7px 16px;border-radius:999px;
+  background:rgba(214,51,108,.12);color:var(--rose-deep);margin-bottom:16px;
+}
+h1,h2{font-family:'Dancing Script',cursive,serif;color:var(--rose-deep);line-height:1.15}
+h1{font-size:clamp(2.4rem,9vw,3.4rem);margin-bottom:12px}
+h2{font-size:clamp(2rem,8vw,2.8rem);margin-bottom:10px}
+.lead{font-size:1rem;line-height:1.65;margin-bottom:22px}
+.sub{font-size:.85rem;opacity:.8;margin-top:14px}
+.big-emoji{font-size:3.4rem;display:inline-block;margin:6px 0 10px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(4deg)}}
+.pop{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes popIn{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+
+.btn{
+  font-family:inherit;font-weight:600;font-size:1rem;
+  border:none;border-radius:999px;padding:14px 28px;cursor:pointer;
+  color:#fff;background:linear-gradient(135deg,#f0508a,var(--rose-deep));
+  box-shadow:0 10px 24px rgba(179,18,79,.32);
+  transition:transform .2s ease,box-shadow .2s ease;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.btn:hover{box-shadow:0 14px 30px rgba(179,18,79,.4)}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.7;cursor:default}
+.btn-no{
+  color:var(--rose-deep);background:rgba(255,255,255,.9);
+  border:2px solid rgba(214,51,108,.35);box-shadow:0 6px 16px rgba(179,18,79,.14);
+  width:max-content;max-width:min(280px,calc(100vw - 20px));
+  line-height:1.3;text-align:center;
+}
+.btn-no.floating{
+  position:fixed;z-index:80;margin:0;
+  transition:left .28s cubic-bezier(.3,1.3,.5,1),top .28s cubic-bezier(.3,1.3,.5,1);
+}
+#yesBtn{transform:scale(var(--yes-scale,1));transition:transform .3s cubic-bezier(.3,1.4,.5,1)}
+#yesBtn:active{transform:scale(calc(var(--yes-scale,1) * .97))}
+
+.q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:500;margin-bottom:8px}
+.progress{height:10px;border-radius:999px;background:rgba(214,51,108,.14);overflow:hidden;margin-bottom:18px}
+.progress-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#ff8fb1,var(--rose));transition:width .5s ease}
+.q-text{font-size:1.15rem;font-weight:500;line-height:1.6;margin:6px 0 22px}
+.actions{
+  display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;
+  min-height:96px;padding:10px 0;
+}
+.status{min-height:2.6em;font-size:.9rem;font-weight:500;color:var(--rose-deep);margin-top:6px}
+
+.celebrate{max-width:920px;text-align:center}
+.cards{
+  display:grid;grid-template-columns:1fr;gap:18px;width:100%;margin:22px 0 10px;
+}
+@media (min-width:700px){.cards{grid-template-columns:1fr 1fr;gap:22px}}
+.flip{perspective:1100px;height:240px;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;border-radius:24px}
+.flip-inner{
+  position:relative;width:100%;height:100%;
+  transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;
+}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;border-radius:24px;padding:22px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 16px 36px rgba(179,18,79,.24);
+}
+.front{background:linear-gradient(145deg,#ff8fb1,var(--rose-deep));color:#fff}
+.front h3{font-family:'Dancing Script',cursive;font-size:2rem;margin-bottom:8px}
+.front .tap{font-size:.8rem;opacity:.9}
+.back{background:rgba(255,255,255,.95);color:var(--ink);transform:rotateY(180deg);font-size:.98rem;line-height:1.65;font-weight:500}
+.flip:focus-visible{box-shadow:0 0 0 4px #fff,0 0 0 7px var(--rose)}
+.counter{font-size:.85rem;font-weight:500;color:var(--rose-deep)}
+
+.closing{
+  width:100%;max-width:560px;margin-top:26px;padding:28px 22px;
+  background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);border-radius:28px;box-shadow:var(--shadow);
+}
+.closing .line{opacity:0;font-size:1.05rem;line-height:1.7;margin-bottom:12px}
+.closing .line.first{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--rose-deep)}
+.closing.show .line{animation:lineIn .9s ease forwards}
+@keyframes lineIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.final-note{margin-top:16px;font-family:'Dancing Script',cursive;font-size:1.7rem;color:var(--rose-deep);animation:popIn .7s both}
+.wa{
+  display:inline-block;margin-top:14px;text-decoration:none;
+  font-weight:600;font-size:.95rem;color:#fff;padding:12px 22px;border-radius:999px;
+  background:linear-gradient(135deg,#34c759,#12a150);box-shadow:0 8px 20px rgba(18,161,80,.3);
+}
+
+.toast{
+  position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:95;
+  transform:translate(-50%,30px);opacity:0;pointer-events:none;
+  max-width:min(92vw,460px);text-align:center;font-weight:500;font-size:.95rem;
+  padding:12px 20px;border-radius:999px;
+  background:rgba(255,255,255,.92);color:var(--rose-deep);
+  box-shadow:0 12px 30px rgba(179,18,79,.28);
+  transition:opacity .4s ease,transform .4s ease;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .closing .line{opacity:1}
+}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px;text-align:center">Buggu, ye page chalane ke liye JavaScript on karna padega 🥺</p></noscript>
+
+<div id="heartsLayer" aria-hidden="true"></div>
+<button id="musicBtn" type="button" aria-label="Music on karo" aria-pressed="false">🔇</button>
+
+<main class="stage">
+
+  <!-- 1. INTRO -->
+  <section id="screenIntro" class="screen active" aria-live="polite">
+    <div class="card">
+      <span id="introBadge" class="badge"></span>
+      <h1 id="introTitle"></h1>
+      <p id="introText" class="lead"></p>
+      <button id="startBtn" type="button" class="btn"></button>
+      <p id="introSub" class="sub"></p>
+    </div>
+  </section>
+
+  <!-- 2. QUESTION -->
+  <section id="screenQuestion" class="screen">
+    <div class="card">
+      <div class="q-meta"><span id="qNum"></span><span id="qHeart">💗</span></div>
+      <div id="progress" class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="Sawaalon ki progress">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <div id="qEmoji" class="big-emoji" aria-hidden="true"></div>
+      <p id="qText" class="q-text"></p>
+      <div id="actions" class="actions">
+        <button id="yesBtn" type="button" class="btn"></button>
+        <button id="noBtn" type="button" class="btn btn-no"></button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 3. REACTION BETWEEN QUESTIONS -->
+  <section id="screenReaction" class="screen">
+    <div class="card">
+      <div id="reactionEmoji" class="big-emoji" aria-hidden="true"></div>
+      <p id="reactionText" class="q-text" aria-live="polite"></p>
+      <button id="nextBtn" type="button" class="btn"></button>
+    </div>
+  </section>
+
+  <!-- 4. CELEBRATION + CARDS + CLOSING -->
+  <section id="screenCelebrate" class="screen celebrate">
+    <h2 id="celTitle"></h2>
+    <p id="celText" class="lead" style="max-width:560px"></p>
+    <p id="celText2" class="lead" style="max-width:560px;font-weight:500"></p>
+    <div id="cardGrid" class="cards"></div>
+    <p id="cardCounter" class="counter" aria-live="polite"></p>
+
+    <div id="closing" class="closing" hidden>
+      <div id="closingLines"></div>
+      <button id="seeYouBtn" type="button" class="btn"></button>
+      <p id="finalNote" class="final-note" hidden></p>
+      <a id="waLink" class="wa" href="#" target="_blank" rel="noopener" hidden></a>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     CONFIG  — saara text yahin se badalna hai
+     ============================================================ */
+  var CONFIG = {
+    herName: 'Anushka',
+    nickname: 'Buggu',
+    // Optional: apna WhatsApp number country code ke saath, bina + ya space ke. Example: '919876543210'
+    // Khaali chhodo toh WhatsApp button nahi dikhega.
+    whatsappNumber: '',
+    whatsappText: 'Hey! Maine tumhara cute sa message dekh liya 😄 Coffee ke liye ready hoon ☕',
+    reply: 'Mujhe batao 💬',
+
+    intro: {
+      badge: 'Ek Chhoti Si Baat Hai Tumse 💌',
+      title: 'Hey Anushka! ❤️',
+      text: 'Aaj tumse kuch special poochna hai... Lekin usse pehle tumhe mere kuch cute se questions ke answers dene honge. Honestly answer karna, okay? 😉',
+      button: 'Chalo Shuru Karein! 💗',
+      sub: 'Psst... Buggu, yaad hai na tumhara nickname? 😜'
+    },
+
+    yesLabel: 'YES 💗',
+    noDefaultLabel: 'NO 🙈',
+    nextLabel: 'Agla Sawaal 💗',
+    questionWord: 'Sawaal',
+
+    questions: [
+      { emoji: '💞', text: 'Achha batao, kya tumhe mere saath time spend karna achha lagta hai? ❤️',
+        hint: 'Honest answer dena, Buggu! 😉',
+        reaction: 'Bas itna sunna tha mujhe! Ab din ban gaya! 🥹', rEmoji: '🥹' },
+      { emoji: '😊', text: 'Kya main kabhi-kabhi tumhare face pe smile laane ki wajah ban sakta hoon? 😊',
+        hint: 'Smile wali taraf se hi jaana hai... 😊',
+        reaction: 'Ab toh smile kar do, mujhe pata hai tum kar rahi hogi! 😂', rEmoji: '😂' },
+      { emoji: '🤪', text: 'Meri silly jokes aur bina matlab ki bakwaas tolerate kar paogi? 😂',
+        hint: 'Thoda sa risk hai, but worth it! 😎',
+        reaction: 'Warning: Meri bakwaas ka koi end nahi hai! 😭', rEmoji: '😭' },
+      { emoji: '🌙', text: 'Kya hum kabhi itni lambi baatein kar sakte hain ki time ka pata hi na chale? 🌙',
+        hint: 'Raat ke 3 baje tak? Why not! 🌙',
+        reaction: 'Bas phir, topics khatam hone hi nahi chahiye! ❤️', rEmoji: '🌙' },
+      { emoji: '☕', text: 'Agar main tumhe coffee ya chai ke liye invite karun, toh aaogi mere saath? ☕',
+        hint: 'Chai ya coffee, dono chalega! ☕',
+        reaction: 'Coffee toh bahana hai, tumhare saath time spend karna asli plan hai! 😉', rEmoji: '😉' },
+      { emoji: '✨', text: 'Kya tum mere saath kuch aisi memories banana chahogi jo hum baad mein yaad karke smile karein? ✨',
+        hint: 'Memories ka pura album ready hai! 📸',
+        reaction: 'Promise, memories simple hongi par special zaroor! 💕', rEmoji: '💕' },
+      { emoji: '🤫', text: 'Kya tum mujhe apni random stories, secrets aur chhoti-chhoti problems bata sakti ho? 🤫',
+        hint: 'Secrets mere paas bilkul safe hain! 🤐',
+        reaction: 'Don\'t worry, tumhari baatein mere liye important hain! 🥰', rEmoji: '🥰' },
+      { emoji: '🥺', text: 'Agar kabhi main tumhe bina kisi reason ke miss karun, toh kya mujhe bataane ki permission hai? 🥺',
+        hint: 'Bas ek chhoti si permission chahiye! 🥺',
+        reaction: 'Ab toh permission mil gayi! Dil ki baat bol sakta hoon! ❤️', rEmoji: '❤️' },
+      { emoji: '💗', text: 'Ek honest sawaal... Kya tum bhi mere saath kuch special moments spend karna chahti ho? 💗',
+        hint: 'Bas ek sawaal aur... dil thaam ke! 💓',
+        reaction: 'Yeh sunke sach mein bahut achha laga! 🥹', rEmoji: '🥹' },
+      { emoji: '☕', text: 'Toh madam ji, kya tum mere saath is weekend ek special coffee/chai date pe chalogi? ❤️☕',
+        hint: 'Last sawaal! Ab YES hi dabana, Buggu 😜',
+        reaction: 'Yayyyyy! Finally! Main isi YES ka wait kar raha tha! 🥳', rEmoji: '🥳' }
+    ],
+
+    dodges: [
+      { label: 'Pakka na? 🙄',          status: 'Pakka na? Ek baar aur soch lo! 🙄' },
+      { label: 'Itni jaldi NO? 😂',     status: 'Arey yaar, itni jaldi NO? 😂' },
+      { label: 'Dil se poochho ❤️',     status: 'Dil se poochho, kya answer YES nahi hai? ❤️' },
+      { label: 'Mujhse nahi 😉',        status: 'Mujhse nahi, apne dil se poochho! 😉' },
+      { label: 'Error 404 🤖',          status: 'Error 404: NO button missing!' },
+      { label: 'Thoda reham 🥺',        status: 'Thoda toh reham karo! 🥺' },
+      { label: 'Main nahi haaroonga 😭', status: 'Main itni aasani se haar nahi maanunga! 😭' },
+      { label: 'Sirf YES bacha 💗',     status: 'Ab toh YES hi option bacha hai! 💗' },
+      { label: 'Pakad ke dikhao 😜',    status: 'Pakad ke dikhao! 😜' }
+    ],
+
+    celebrate: {
+      title: 'Yayyyyy Anushka! ❤️',
+      text: 'Finally tumne YES bol diya! Sach kahun toh main isi moment ka wait kar raha tha. 🥹',
+      text2: 'Ab tumhare liye kuch chhoti-chhoti baatein hain... Ek-ek karke cards open karna! 💌',
+      tap: 'Tap karke kholo 👆',
+      counter: function (n, total) { return n < total ? ('Cards khule: ' + n + ' / ' + total + ' 💌') : 'Saare cards khul gaye! 🎉'; }
+    },
+
+    cards: [
+      { front: 'Ek Special Baat ✨', back: 'Tumhari ek smile mera poora din bana deti hai, chahe din kitna bhi hectic kyun na ho.' },
+      { front: 'Ek Secret 🤫',       back: 'Jab bhi tumse baat hoti hai, time ka pata hi nahi chalta. Pata nahi tumhare paas aisa kya magic hai!' },
+      { front: 'Ek Promise 🤝',      back: 'Hamesha tumhari baatein dhyan se sununga, tumhe samajhne ki koshish karunga aur tumhari smile ki wajah banne ki koshish karunga.' },
+      { front: 'Sirf Tumhare Liye 💕', back: 'Bas aise hi muskurati rehna. Ab jaldi se milte hain, coffee pending hai aur bahut saari baatein bhi!' }
+    ],
+
+    closing: {
+      lines: [
+        'Ek last baat...',
+        'Thank you Anushka, meri is chhoti si duniya ka hissa banne ke liye. ❤️',
+        'Ab bas weekend ka wait hai... Coffee meri taraf se! ☕😉'
+      ],
+      button: 'See You Soon! ❤️',
+      finalNote: 'Milte hain jaldi, Buggu! 💌'
+    },
+
+    floatingEmojis: ['❤️', '💗', '💖', '💕', '🌸', '✨'],
+    confettiColors: ['#ff8fb1', '#d6336c', '#ffd6e0', '#fff6ee', '#ffb703', '#ffffff']
+  };
+
+  /* ============================================================
+     State + helpers
+     ============================================================ */
+  var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var state = {
+    phase: 'intro',        // intro | question | reaction | transition | celebrate
+    index: 0,
+    noCount: 0,
+    noDetached: false,
+    lastDodge: 0,
+    shownAt: 0,            // last screen change ka time (double-click guard)
+    opened: {},
+    openedCount: 0,
+    closingShown: false,
+    finished: false,
+    musicOn: false
+  };
+  var els = {};
+  var IDS = ['heartsLayer', 'musicBtn', 'screenIntro', 'introBadge', 'introTitle', 'introText', 'startBtn', 'introSub',
+    'screenQuestion', 'qNum', 'qHeart', 'progress', 'progressFill', 'qEmoji', 'qText', 'actions', 'yesBtn', 'noBtn', 'status',
+    'screenReaction', 'reactionEmoji', 'reactionText', 'nextBtn',
+    'screenCelebrate', 'celTitle', 'celText', 'celText2', 'cardGrid', 'cardCounter', 'closing', 'closingLines', 'seeYouBtn',
+    'finalNote', 'waLink', 'toast'];
+
+  function rand(min, max) { return Math.random() * (max - min) + min; }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function focusSafe(el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { /* ignore */ } } }
+
+  function show(screenEl) {
+    state.shownAt = Date.now();
+    var all = document.querySelectorAll('.screen');
+    for (var i = 0; i < all.length; i++) { all[i].classList.toggle('active', all[i] === screenEl); }
+  }
+
+  var toastTimer = null;
+  function showToast(msg, ms) {
+    els.toast.textContent = msg;
+    els.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { els.toast.classList.remove('show'); }, ms || 2600);
+  }
+
+  /* ---------- floating hearts, sparkles, confetti ---------- */
+  function spawnHeart() {
+    if (reduced || document.hidden) { return; }
+    if (els.heartsLayer.childElementCount > 40) { return; }
+    var h = document.createElement('span');
+    h.className = 'heart';
+    h.textContent = pick(CONFIG.floatingEmojis);
+    h.style.left = rand(2, 96) + '%';
+    h.style.fontSize = rand(14, 34) + 'px';
+    h.style.animationDuration = rand(7, 13) + 's';
+    h.style.setProperty('--drift', rand(-50, 50) + 'px');
+    h.addEventListener('animationend', function () { if (h.parentNode) { h.parentNode.removeChild(h); } });
+    els.heartsLayer.appendChild(h);
+  }
+  function heartBurst(n) {
+    if (reduced) { return; }
+    for (var i = 0; i < n; i++) { setTimeout(spawnHeart, i * 70); }
+  }
+
+  var lastSparkle = 0;
+  function onPointerMoveSparkle(e) {
+    if (reduced || e.pointerType !== 'mouse') { return; }
+    var now = Date.now();
+    if (now - lastSparkle < 45) { return; }
+    lastSparkle = now;
+    var s = document.createElement('span');
+    s.className = 'sparkle';
+    s.textContent = pick(['✨', '💗', '🌸']);
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.addEventListener('animationend', function () { if (s.parentNode) { s.parentNode.removeChild(s); } });
+    document.body.appendChild(s);
+  }
+
+  function emojiRain(n) {
+    if (reduced) { n = Math.min(n, 8); }
+    for (var i = 0; i < n; i++) {
+      (function (i) {
+        setTimeout(function () {
+          var f = document.createElement('span');
+          f.className = 'fall';
+          f.textContent = pick(CONFIG.floatingEmojis);
+          f.style.left = rand(0, 95) + 'vw';
+          f.style.animationDuration = rand(2.4, 4) + 's';
+          f.addEventListener('animationend', function () { if (f.parentNode) { f.parentNode.removeChild(f); } });
+          document.body.appendChild(f);
+        }, i * 90);
+      })(i);
+    }
+  }
+
+  function bigConfetti() {
+    var c = window.confetti;
+    if (typeof c !== 'function') { emojiRain(30); return; }   // CDN load nahi hua toh fallback
+    try {
+      var colors = CONFIG.confettiColors;
+      c({ particleCount: 140, spread: 90, origin: { y: 0.6 }, colors: colors, disableForReducedMotion: true });
+      var end = Date.now() + 2800;
+      (function frame() {
+        c({ particleCount: 3, angle: 60, spread: 60, origin: { x: 0, y: 0.75 }, colors: colors, disableForReducedMotion: true });
+        c({ particleCount: 3, angle: 120, spread: 60, origin: { x: 1, y: 0.75 }, colors: colors, disableForReducedMotion: true });
+        if (Date.now() < end) { requestAnimationFrame(frame); }
+      })();
+    } catch (err) {
+      console.warn('Confetti error, fallback use ho raha hai:', err);
+      emojiRain(30);
+    }
+  }
+
+  /* ---------- optional soft music (WebAudio, initially muted) ---------- */
+  var audio = { ctx: null, timer: null, step: 0 };
+  var MELODY = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 698.46, 493.88, 587.33, 783.99, 587.33, 523.25, 659.25, 783.99, 1046.5];
+  function playNote(freq) {
+    var ctx = audio.ctx;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    var t = ctx.currentTime;
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.0001, t);
+    gain.gain.exponentialRampToValueAtTime(0.05, t + 0.05);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.3);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(t);
+    osc.stop(t + 1.4);
+  }
+  function toggleMusic() {
+    try {
+      if (!audio.ctx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { showToast('Is browser mein music support nahi hai 🥲'); return; }
+        audio.ctx = new AC();
+      }
+      if (!state.musicOn) {
+        if (audio.ctx.resume) { audio.ctx.resume(); }
+        audio.timer = setInterval(function () {
+          playNote(MELODY[audio.step % MELODY.length]);
+          audio.step++;
+        }, 520);
+        state.musicOn = true;
+      } else {
+        clearInterval(audio.timer);
+        audio.timer = null;
+        state.musicOn = false;
+      }
+      els.musicBtn.textContent = state.musicOn ? '🎵' : '🔇';
+      els.musicBtn.setAttribute('aria-pressed', state.musicOn ? 'true' : 'false');
+      els.musicBtn.setAttribute('aria-label', state.musicOn ? 'Music band karo' : 'Music on karo');
+    } catch (err) {
+      console.warn('Music error:', err);
+    }
+  }
+
+  /* ============================================================
+     NO button  — viewport ke andar hi bhaagta hai
+     ============================================================ */
+  function setStatus(msg) { els.status.textContent = msg; }
+
+  function growYes() {
+    var scale = Math.min(1 + state.noCount * 0.07, 1.5);   // max 1.5x, usse bada nahi
+    els.yesBtn.style.setProperty('--yes-scale', String(scale));
+  }
+
+  function overlaps(a, b, pad) {
+    return !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
+  }
+
+  function moveNo() {
+    var b = els.noBtn;
+    var margin = 10;
+
+    if (!state.noDetached) {
+      // body mein le jao taaki glass card ka backdrop-filter fixed position ko na bigaade
+      var r0 = b.getBoundingClientRect();
+      b.style.left = r0.left + 'px';
+      b.style.top = r0.top + 'px';
+      b.classList.add('floating');
+      document.body.appendChild(b);
+      state.noDetached = true;
+      void b.offsetWidth; // reflow, taaki jump smooth ho
+    }
+
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = window.innerHeight;
+    var w = b.offsetWidth;
+    var h = b.offsetHeight;
+    var maxX = Math.max(margin, vw - w - margin);
+    var maxY = Math.max(margin, vh - h - margin);
+
+    var yesRect = els.yesBtn.getBoundingClientRect();
+    var musicRect = els.musicBtn.getBoundingClientRect();
+    var cur = b.getBoundingClientRect();
+
+    var x = margin, y = margin, tries = 0, ok = false;
+    while (tries < 20 && !ok) {
+      x = rand(margin, maxX);
+      y = rand(margin, maxY);
+      var cand = { left: x, top: y, right: x + w, bottom: y + h };
+      var farEnough = Math.abs(x - cur.left) + Math.abs(y - cur.top) > 90;
+      ok = farEnough && !overlaps(cand, yesRect, 12) && !overlaps(cand, musicRect, 6);
+      tries++;
+    }
+    x = Math.min(Math.max(x, margin), maxX);
+    y = Math.min(Math.max(y, margin), maxY);
+    b.style.left = x + 'px';
+    b.style.top = y + 'px';
+  }
+
+  function dodgeNo(e) {
+    if (state.phase !== 'question') { return; }
+    if (e && e.cancelable) { e.preventDefault(); }
+    var now = Date.now();
+    if (now - state.lastDodge < 300) { return; }   // touch + click double-trigger se bachao
+    state.lastDodge = now;
+    var d = CONFIG.dodges[state.noCount % CONFIG.dodges.length];
+    state.noCount++;
+    els.noBtn.textContent = d.label;
+    setStatus(d.status);
+    growYes();
+    moveNo();
+    try { if (navigator.vibrate) { navigator.vibrate(15); } } catch (err) { /* ignore */ }
+  }
+
+  function resetNo() {
+    var b = els.noBtn;
+    b.classList.remove('floating');
+    b.style.left = '';
+    b.style.top = '';
+    b.textContent = CONFIG.noDefaultLabel;
+    els.actions.appendChild(b);           // wapas apni jagah
+    state.noDetached = false;
+    state.noCount = 0;
+    els.yesBtn.style.setProperty('--yes-scale', '1');
+  }
+
+  function clampNoIntoView() {
+    if (!state.noDetached) { return; }
+    var b = els.noBtn;
+    var margin = 10;
+    var vw = document.documentElement.clientWidth || window.innerWidth;
+    var vh = window.innerHeight;
+    var maxX = Math.max(margin, vw - b.offsetWidth - margin);
+    var maxY = Math.max(margin, vh - b.offsetHeight - margin);
+    var r = b.getBoundingClientRect();
+    b.style.left = Math.min(Math.max(r.left, margin), maxX) + 'px';
+    b.style.top = Math.min(Math.max(r.top, margin), maxY) + 'px';
+  }
+
+  /* ============================================================
+     Flow
+     ============================================================ */
+  function showQuestion(i) {
+    var q = CONFIG.questions[i];
+    var total = CONFIG.questions.length;
+    state.index = i;
+    resetNo();
+    els.qNum.textContent = CONFIG.questionWord + ' ' + (i + 1) + ' / ' + total;
+    els.progressFill.style.width = ((i + 1) / total * 100) + '%';
+    els.progress.setAttribute('aria-valuemax', String(total));
+    els.progress.setAttribute('aria-valuenow', String(i + 1));
+    els.qEmoji.textContent = q.emoji;
+    els.qText.textContent = q.text;
+    setStatus(q.hint);
+    show(els.screenQuestion);
+    state.phase = 'question';
+    focusSafe(els.yesBtn);
+  }
+
+  function showReaction(i) {
+    var q = CONFIG.questions[i];
+    els.reactionEmoji.textContent = q.rEmoji;
+    els.reactionText.textContent = q.reaction;
+    show(els.screenReaction);
+    state.phase = 'reaction';
+    heartBurst(6);
+    focusSafe(els.nextBtn);
+  }
+
+  function onStart() {
+    if (state.phase !== 'intro') { return; }
+    state.phase = 'transition';
+    showQuestion(0);
+  }
+
+  function onYes() {
+    if (state.phase !== 'question') { return; }
+    if (Date.now() - state.shownAt < 450) { return; }   // double-tap se naya sawaal skip na ho
+    state.phase = 'transition';          // double-click se skip nahi hoga
+    resetNo();
+    var last = state.index >= CONFIG.questions.length - 1;
+    if (last) { celebrate(); } else { showReaction(state.index); }
+  }
+
+  function onNext() {
+    if (state.phase !== 'reaction') { return; }
+    if (Date.now() - state.shownAt < 600) { return; }   // YES ka double-click reaction skip na kare
+    state.phase = 'transition';
+    showQuestion(state.index + 1);
+  }
+
+  function celebrate() {
+    state.phase = 'celebrate';
+    show(els.screenCelebrate);
+    window.scrollTo(0, 0);
+    bigConfetti();
+    heartBurst(30);
+    showToast(CONFIG.questions[CONFIG.questions.length - 1].reaction, 3600);
+  }
+
+  /* ---------- flip cards ---------- */
+  function updateCounter() {
+    els.cardCounter.textContent = CONFIG.celebrate.counter(state.openedCount, CONFIG.cards.length);
+  }
+
+  function toggleCard(card, idx) {
+    var flipped = card.classList.toggle('flipped');
+    card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    if (flipped && !state.opened[idx]) {
+      state.opened[idx] = true;
+      state.openedCount++;
+      updateCounter();
+      heartBurst(4);
+      if (state.openedCount >= CONFIG.cards.length) { revealClosing(); }
+    }
+  }
+
+  function buildCards() {
+    CONFIG.cards.forEach(function (c, idx) {
+      var card = document.createElement('div');
+      card.className = 'flip';
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-pressed', 'false');
+      card.setAttribute('aria-label', 'Card ' + (idx + 1) + ': ' + c.front + '. Kholne ke liye Enter ya Space dabao');
+
+      var inner = document.createElement('div');
+      inner.className = 'flip-inner';
+
+      var front = document.createElement('div');
+      front.className = 'face front';
+      var h3 = document.createElement('h3');
+      h3.textContent = c.front;
+      var tap = document.createElement('span');
+      tap.className = 'tap';
+      tap.textContent = CONFIG.celebrate.tap;
+      front.appendChild(h3);
+      front.appendChild(tap);
+
+      var back = document.createElement('div');
+      back.className = 'face back';
+      var p = document.createElement('p');
+      p.textContent = c.back;
+      back.appendChild(p);
+
+      inner.appendChild(front);
+      inner.appendChild(back);
+      card.appendChild(inner);
+
+      card.addEventListener('click', function () { toggleCard(card, idx); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();             // Space se page scroll na ho
+          toggleCard(card, idx);
+        }
+      });
+      els.cardGrid.appendChild(card);
+    });
+  }
+
+  function revealClosing() {
+    if (state.closingShown) { return; }
+    state.closingShown = true;
+    setTimeout(function () {
+      els.closing.hidden = false;
+      void els.closing.offsetWidth;
+      els.closing.classList.add('show');
+      heartBurst(14);
+      try { els.closing.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' }); } catch (e) { els.closing.scrollIntoView(); }
+    }, 800);
+  }
+
+  function buildClosing() {
+    CONFIG.closing.lines.forEach(function (text, i) {
+      var p = document.createElement('p');
+      p.className = 'line' + (i === 0 ? ' first' : '');
+      p.style.animationDelay = (i * 1.1) + 's';
+      p.textContent = text;
+      els.closingLines.appendChild(p);
+    });
+    els.seeYouBtn.textContent = CONFIG.closing.button;
+  }
+
+  function onSeeYou() {
+    if (state.finished) { return; }
+    state.finished = true;
+    els.seeYouBtn.disabled = true;
+    bigConfetti();
+    heartBurst(30);
+    els.finalNote.textContent = CONFIG.closing.finalNote;
+    els.finalNote.hidden = false;
+    var num = String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
+    if (num) {
+      els.waLink.href = 'https://wa.me/' + num + '?text=' + encodeURIComponent(CONFIG.whatsappText);
+      els.waLink.textContent = CONFIG.reply;
+      els.waLink.hidden = false;
+    }
+  }
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  function init() {
+    var missing = [];
+    IDS.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) { missing.push(id); }
+      els[id] = el;
+    });
+    if (missing.length) { console.error('Ye elements HTML mein nahi mile:', missing); return; }
+
+    // texts CONFIG se
+    els.introBadge.textContent = CONFIG.intro.badge;
+    els.introTitle.textContent = CONFIG.intro.title;
+    els.introText.textContent = CONFIG.intro.text;
+    els.startBtn.textContent = CONFIG.intro.button;
+    els.introSub.textContent = CONFIG.intro.sub;
+    els.yesBtn.textContent = CONFIG.yesLabel;
+    els.noBtn.textContent = CONFIG.noDefaultLabel;
+    els.nextBtn.textContent = CONFIG.nextLabel;
+    els.celTitle.textContent = CONFIG.celebrate.title;
+    els.celText.textContent = CONFIG.celebrate.text;
+    els.celText2.textContent = CONFIG.celebrate.text2;
+
+    buildCards();
+    buildClosing();
+    updateCounter();
+
+    // events (sab addEventListener se)
+    els.startBtn.addEventListener('click', onStart);
+    els.yesBtn.addEventListener('click', onYes);
+    els.nextBtn.addEventListener('click', onNext);
+    els.seeYouBtn.addEventListener('click', onSeeYou);
+    els.musicBtn.addEventListener('click', toggleMusic);
+
+    // NO button: mouse hover, touch/pen press, click, aur keyboard (Enter/Space => click)
+    els.noBtn.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { dodgeNo(e); } });
+    els.noBtn.addEventListener('pointerdown', dodgeNo);
+    els.noBtn.addEventListener('touchstart', dodgeNo, { passive: false });
+    els.noBtn.addEventListener('mouseenter', dodgeNo);
+    els.noBtn.addEventListener('click', dodgeNo);
+    els.noBtn.addEventListener('focus', function () { /* keyboard se focus aaye toh bhi bhaag jaye */
+      if (state.phase === 'question' && state.noCount > 0) { dodgeNo(); }
+    });
+
+    window.addEventListener('resize', clampNoIntoView);
+    window.addEventListener('orientationchange', function () { setTimeout(clampNoIntoView, 250); });
+    document.addEventListener('pointermove', onPointerMoveSparkle, { passive: true });
+
+    // floating hearts
+    for (var i = 0; i < 6; i++) { setTimeout(spawnHeart, i * 400); }
+    setInterval(spawnHeart, 900);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
